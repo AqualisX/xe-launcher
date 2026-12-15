@@ -1,0 +1,27 @@
+name: Aqualis release to Discord
+
+# When an Aqualis release (tag aqualis-*) is published here, the Aqualis bot posts it in the
+# Discord announcements channel. Needs repository secret AQUALIS_ANNOUNCE_SECRET, the same value
+# as ANNOUNCE_SECRET in the Supabase project "aqualis".
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    if: startsWith(github.event.release.tag_name, 'aqualis-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell the Aqualis bot
+        env:
+          SECRET: ${{ secrets.AQUALIS_ANNOUNCE_SECRET }}
+        run: |
+          if [ -z "$SECRET" ]; then echo "::warning::AQUALIS_ANNOUNCE_SECRET is not set; skipping"; exit 0; fi
+          jq '{release: .release | {tag_name, name, body, html_url, published_at, draft, assets: [.assets[] | {name, browser_download_url}]}}' "$GITHUB_EVENT_PATH" > payload.json
+          curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer $SECRET" -H "Content-Type: application/json" \
+            --data @payload.json \
+            https://hweucdzrpkgndroslwrb.supabase.co/functions/v1/release-announce

@@ -48,7 +48,7 @@
       <h1 class="op d2">Aqualis <b>Client</b></h1>
       <p class="lead op d3" data-i18n="lead">ตัวเปิด Minecraft: Java Edition บนมือถือ Android ที่ใช้ง่าย ลื่น และสบายตา</p>
       <div class="cta op d4">
-        <a class="btn main dl" href="https://github.com/XenoORIGIN/xe-launcher/releases/tag/aqualis-build-68">
+        <a class="btn main dl" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span data-i18n="dlBeta">ดาวน์โหลด Beta</span>
         </a>
@@ -132,7 +132,7 @@
             <li><b>3</b><span data-i18n="s3">เปิด Aqualis แล้วเข้าสู่ระบบด้วยบัญชี Minecraft: Java Edition ของคุณ</span></li>
           </ol>
           <div class="cta">
-            <a class="btn main dl" href="https://github.com/XenoORIGIN/xe-launcher/releases/tag/aqualis-build-68">
+            <a class="btn main dl" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span data-i18n="dlBeta">ดาวน์โหลด Beta</span>
         </a>
@@ -239,10 +239,9 @@
   btn.addEventListener("click", () => { lang = lang === "en" ? "th" : "en"; try { localStorage.setItem("xe-lang", lang); } catch (e) {} apply(); });
   apply();
 
-  // The Beta download. Every button already links to the aqualis-build-68 Release page, so it works
+  // The Beta download. Every button already links to the build-94 Release page of xenion-launcher, so it works
   // without scripts or when GitHub's API can't be reached. When it can, the button links straight to
-  // the .apk of the newest published "aqualis-build-<number>" release (made with make_latest=false,
-  // so Xenion's "latest" release stays Xenion).
+  // the .apk of the newest published "build-<number>" release of xenion-launcher.
   const dls = document.querySelectorAll(".dl");
   const KEY = "aq-build";
   function show(r) {
@@ -253,11 +252,11 @@
     document.querySelector(".size").textContent = (r.size / 1048576).toFixed(1) + " MB";
   }
   try { const c = JSON.parse(sessionStorage.getItem(KEY)); if (c && Date.now() - c.t < 600000) { show(c); return; } } catch (e) {}
-  fetch("https://api.github.com/repos/XenoORIGIN/xe-launcher/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
+  fetch("https://api.github.com/repos/XenoORIGIN/xenion-launcher/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(list => {
       const best = list
-        .filter(x => !x.draft && /^aqualis-build-\d+$/.test(x.tag_name) && x.assets.some(a => /\.apk$/i.test(a.name) && a.state === "uploaded"))
+        .filter(x => !x.draft && /^build-\d+$/.test(x.tag_name) && x.assets.some(a => /\.apk$/i.test(a.name) && a.state === "uploaded"))
         .sort((x, y) => +y.tag_name.split("-").pop() - +x.tag_name.split("-").pop())[0];
       if (!best) return;
       const apk = best.assets.find(a => /\.apk$/i.test(a.name) && a.state === "uploaded");

@@ -6,140 +6,186 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aqualis Client — ตัวเปิด Minecraft สำหรับมือถือ</title>
 <meta name="description" content="Aqualis Client ตัวเปิดเกม Minecraft: Java Edition สำหรับ Android รุ่น Beta">
-<meta name="theme-color" content="#030814">
+<meta name="theme-color" content="#030508">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/aqualis/favicon.png">
 <meta property="og:title" content="Aqualis Client Beta">
 <meta property="og:description" content="A Minecraft: Java Edition launcher for Android phones. Beta.">
 <meta property="og:image" content="https://xenoorigin.github.io/xe-launcher/assets/aqualis/icon.png">
-<link rel="preload" href="assets/fonts/anuphan-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="stylesheet" href="aqualis.css">
-<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
+<!-- Liquid Glass refraction: bends what sits behind the glass. Chromium only; others keep the frosted layers. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="1.5" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i18n="skip">ข้ามไปที่เนื้อหา</a>
-<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<div class="atmos" aria-hidden="true">
+  <div class="atmos-key"></div>
+  <div class="atmos-beams"></div>
+  <div class="atmos-horizon"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
 
 <a class="strip" href="home/">
-  <img src="assets/icon.png" alt="" width="18" height="18">
+  <img src="assets/icon.png" alt="" width="16" height="16">
   <span data-i18n="xenNote">มาหา Xenion หน้าโฮม Android ใช่ไหม? ไปที่หน้า Xenion Home</span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 </a>
 
 <header class="top">
-  <div class="bar">
-    <a class="brand" href="#main"><img src="assets/aqualis/icon.png" alt="" width="28" height="28"><span>Aqualis</span></a>
-    <nav class="nav" aria-label="Sections">
+  <nav class="nav lg" aria-label="Main">
+    <a class="brand" href="#main"><img src="assets/aqualis/icon.png" alt="" width="26" height="26"><span>Aqualis</span></a>
+    <div class="links">
       <a href="#features" data-i18n="navFeat">ฟีเจอร์</a>
       <a href="#versions" data-i18n="navVer">เวอร์ชัน</a>
       <a href="#download" data-i18n="navDl">ติดตั้ง</a>
       <a href="#works" data-i18n="navWorks">ผลงานอื่น</a>
       <a href="home/" data-i18n="navXenion">Xenion Home</a>
-    </nav>
-    <button id="lang" class="pill" type="button" aria-label="Switch language">EN</button>
-  </div>
+    </div>
+    <button id="lang" class="chip" type="button" aria-label="Switch language">EN</button>
+    <a class="nav-cta dl" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94"><span data-i18n="navGet">ดาวน์โหลด</span></a>
+  </nav>
 </header>
 
 <main id="main">
+  <!-- Hero -->
   <section class="hero">
-    <div class="wrap hero-in">
-      <span class="badge op d1"><span class="dot"></span><span data-i18n="statusReady">Beta เปิดให้ดาวน์โหลดแล้ว</span></span>
-      <h1 class="op d2">Aqualis <b>Client</b></h1>
-      <p class="lead op d3" data-i18n="lead">ตัวเปิด Minecraft: Java Edition บนมือถือ Android ที่ใช้ง่าย ลื่น และสบายตา</p>
-      <div class="cta op d4">
-        <a class="btn main dl" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94">
+    <div class="wrap hero-copy">
+      <p class="tele mono" data-reveal><span class="live"><i></i>BETA</span><span class="sep">/</span><span class="ver-tag">ANDROID 12+</span></p>
+      <h1 class="display" data-reveal data-split>Aqualis <span class="ice">Client</span></h1>
+      <p class="lead" data-reveal data-i18n="lead">ตัวเปิด Minecraft: Java Edition บนมือถือ Android ที่ใช้ง่าย ลื่น และสบายตา</p>
+      <div class="cta" data-reveal>
+        <a class="btn btn-primary dl magnetic" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span data-i18n="dlBeta">ดาวน์โหลด Beta</span>
         </a>
-        <a class="btn ghost" href="#features" data-i18n="more">ดูว่ามีอะไรบ้าง</a>
+        <a class="btn btn-glass lg" href="#features" data-i18n="more">ดูว่ามีอะไรบ้าง</a>
       </div>
-      <p class="meta op d5"><span class="m-ready"><span class="ver"></span> · <span class="size"></span> · Android 12+</span><span class="m-page" data-i18n="pageNote">Android 12+ · ไฟล์อยู่ในหน้า GitHub Release</span></p>
+      <dl class="meter" data-reveal>
+        <div><dt data-i18n="mBuild">บิลด์</dt><dd class="mono"><span class="build">—</span></dd></div>
+        <div><dt data-i18n="mSize">ขนาด</dt><dd class="mono"><span class="size">—</span></dd></div>
+        <div><dt data-i18n="mOs">ระบบ</dt><dd class="mono">Android 12+</dd></div>
+      </dl>
     </div>
-    <div class="stage op d6" aria-hidden="true">
-      <div class="stage-3d">
-        <div class="ring r1"></div><div class="ring r2"></div>
-        <div class="tile"><img src="assets/aqualis/mark.png" alt="" width="320" height="320"><span class="shine"></span></div>
+
+    <div class="stage" data-reveal aria-hidden="true">
+      <div class="stage-tilt">
+        <div class="orbit o1"></div><div class="orbit o2"></div>
+        <div class="slab lg">
+          <span class="caustic"></span>
+          <img src="assets/aqualis/mark.png" alt="" width="700" height="420">
+          <span class="spec"></span>
+        </div>
+        <div class="pool"></div>
       </div>
     </div>
   </section>
 
-  <section id="features">
+  <!-- Features -->
+  <section id="features" class="sec">
     <div class="wrap">
-      <p class="eyebrow rv" data-i18n="fEye">ฟีเจอร์</p>
-      <h2 class="h2 rv" data-i18n="fTitle">สิ่งที่อยู่ใน Aqualis</h2>
-      <p class="sub rv" data-i18n="fSub">ฟีเจอร์ในรุ่น Beta บางอย่างอาจเปลี่ยนก่อนรุ่นเต็ม</p>
-      <div class="grid">
-        <article class="card rv">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 21l-4.3-4.3"/><circle cx="11" cy="11" r="7"/></svg></span>
-          <h3 data-i18n="f1">ม็อดจาก Modrinth</h3>
-          <p data-i18n="f1d">ค้นหาม็อด เลือกเวอร์ชันที่เข้ากับเกม แล้วกดติดตั้ง ครบในสามขั้น</p>
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal><span class="mono">01</span><span data-i18n="fEye">ฟีเจอร์</span></p>
+        <h2 class="h2" data-reveal data-split data-i18n="fTitle">สิ่งที่อยู่ใน Aqualis</h2>
+        <p class="sub" data-reveal data-i18n="fSub">ฟีเจอร์ในรุ่น Beta บางอย่างอาจเปลี่ยนก่อนรุ่นเต็ม</p>
+      </header>
+
+      <div class="bento">
+        <article class="tile t-wide" data-reveal>
+          <div class="tile-copy">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 21l-4.3-4.3"/><circle cx="11" cy="11" r="7"/></svg></span>
+            <h3 data-i18n="f1">ม็อดจาก Modrinth</h3>
+            <p data-i18n="f1d">ค้นหาม็อด เลือกเวอร์ชันที่เข้ากับเกม แล้วกดติดตั้ง ครบในสามขั้น</p>
+          </div>
+          <div class="flow mono" aria-hidden="true">
+            <span class="node">search</span><span class="wire"></span><span class="node">1.21.11</span><span class="wire"></span><span class="node on">install</span>
+          </div>
         </article>
-        <article class="card rv">
+        <article class="tile" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
           <h3 data-i18n="f2">FPS Boost</h3>
           <p data-i18n="f2d">ตั้งค่าที่ช่วยให้เล่นลื่นขึ้นบนมือถือ เปิดได้ในที่เดียว</p>
         </article>
-        <article class="card rv">
+        <article class="tile" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M7 9h4M7 13h7"/></svg></span>
           <h3 data-i18n="f3">ม็อดในเกม</h3>
           <p data-i18n="f3d">FPS, Keystrokes, พิกัด, Zoom, Toggle Sprint จัดวางบนจอได้เอง</p>
           <span class="tag" data-i18n="fair">ไม่มีฟีเจอร์โกง</span>
         </article>
-        <article class="card rv">
+        <article class="tile" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M14 4h6M17 4v6M4 17h6"/></svg></span>
           <h3 data-i18n="f4">ปุ่มควบคุมปรับเองได้</h3>
           <p data-i18n="f4d">ลากย้ายและย่อขยายปุ่มบนจอได้ง่าย ให้พอดีกับนิ้วคุณ</p>
         </article>
-        <article class="card rv">
+        <article class="tile" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span>
           <h3 data-i18n="f5">ม็อดแยกตามเวอร์ชัน</h3>
           <p data-i18n="f5d">แต่ละเวอร์ชันเก็บม็อดของตัวเอง ม็อดที่ไม่เข้ากันจะถูกปิดให้ก่อนเล่น</p>
         </article>
-        <article class="card rv">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <h3 data-i18n="f6">สรุปการเล่นของคุณ</h3>
-          <p data-i18n="f6d">เวลาเล่นและสรุปปลายปี เก็บไว้ในเครื่องเท่านั้น และเลือกปิดได้</p>
+        <article class="tile t-wide" data-reveal>
+          <div class="tile-copy">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <h3 data-i18n="f6">สรุปการเล่นของคุณ</h3>
+            <p data-i18n="f6d">เวลาเล่นและสรุปปลายปี เก็บไว้ในเครื่องเท่านั้น และเลือกปิดได้</p>
+          </div>
+          <div class="bars" aria-hidden="true"><i style="--h:.35"></i><i style="--h:.6"></i><i style="--h:.45"></i><i style="--h:.8"></i><i style="--h:.55"></i><i style="--h:.95"></i><i style="--h:.7"></i></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="versions">
+  <!-- Versions -->
+  <section id="versions" class="sec">
     <div class="wrap">
-      <p class="eyebrow rv" data-i18n="vEye">เวอร์ชัน</p>
-      <h2 class="h2 rv" data-i18n="vTitle">เวอร์ชันที่รองรับ</h2>
-      <p class="sub rv" data-i18n="vSub">ห้าอัปเดตล่าสุดของ Minecraft: Java Edition เราบอกตรงๆ ว่าเวอร์ชันไหนทดสอบแล้วบ้าง</p>
-      <div class="versions rv">
-        <div class="v"><div><b>Mounts of Mayhem</b><small>1.21.11</small></div><span class="st ok"><i></i><span data-i18n="tested">ทดสอบแล้ว</span></span></div>
-        <div class="v"><div><b>The Copper Age</b><small>1.21.9</small></div><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></div>
-        <div class="v"><div><b>Chase the Skies</b><small>1.21.6</small></div><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></div>
-        <div class="v"><div><b>Spring to Life</b><small>1.21.5</small></div><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></div>
-        <div class="v"><div><b>The Garden Awakens</b><small>1.21.4</small></div><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></div>
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal><span class="mono">02</span><span data-i18n="vEye">เวอร์ชัน</span></p>
+        <h2 class="h2" data-reveal data-split data-i18n="vTitle">เวอร์ชันที่รองรับ</h2>
+        <p class="sub" data-reveal data-i18n="vSub">ห้าอัปเดตล่าสุดของ Minecraft: Java Edition เราบอกตรงๆ ว่าเวอร์ชันไหนทดสอบแล้วบ้าง</p>
+      </header>
+      <div class="matrix" data-reveal role="table" aria-label="Minecraft versions">
+        <div class="mrow mhead mono" role="row"><span role="columnheader">UPDATE</span><span role="columnheader">VERSION</span><span role="columnheader">STATUS</span></div>
+        <div class="mrow" role="row"><b role="cell">Mounts of Mayhem</b><span class="mono" role="cell">1.21.11</span><span role="cell"><span class="st ok"><i></i><span data-i18n="tested">ทดสอบแล้ว</span></span></span></div>
+        <div class="mrow" role="row"><b role="cell">The Copper Age</b><span class="mono" role="cell">1.21.9</span><span role="cell"><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></span></div>
+        <div class="mrow" role="row"><b role="cell">Chase the Skies</b><span class="mono" role="cell">1.21.6</span><span role="cell"><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></span></div>
+        <div class="mrow" role="row"><b role="cell">Spring to Life</b><span class="mono" role="cell">1.21.5</span><span role="cell"><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></span></div>
+        <div class="mrow" role="row"><b role="cell">The Garden Awakens</b><span class="mono" role="cell">1.21.4</span><span role="cell"><span class="st"><i></i><span data-i18n="untested">ยังไม่ได้ทดสอบ</span></span></span></div>
       </div>
     </div>
   </section>
 
-  <section id="download">
+  <!-- Install -->
+  <section id="download" class="sec">
     <div class="wrap">
-      <div class="install rv">
-        <div class="install-main">
-          <p class="eyebrow" data-i18n="dEye">ติดตั้ง</p>
-          <h2 class="h2" data-i18n="dTitle">ติดตั้ง Aqualis Beta</h2>
-          <ol class="steps">
-            <li><b>1</b><span data-i18n="s1">กดดาวน์โหลด Beta แล้วเปิดไฟล์ .apk ที่ได้</span></li>
-            <li><b>2</b><span data-i18n="s2">ถ้าเครื่องถาม ให้อนุญาต “ติดตั้งแอปที่ไม่รู้จัก” สำหรับเบราว์เซอร์ที่ใช้ดาวน์โหลด</span></li>
-            <li><b>3</b><span data-i18n="s3">เปิด Aqualis แล้วเข้าสู่ระบบด้วยบัญชี Minecraft: Java Edition ของคุณ</span></li>
-          </ol>
-          <div class="cta">
-            <a class="btn main dl" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span data-i18n="dlBeta">ดาวน์โหลด Beta</span>
-        </a>
-          </div>
-          <p class="fine" data-i18n="betaNote">รุ่น Beta อาจยังมีบั๊ก หรือเปิดบางเวอร์ชันไม่ได้ในบางเครื่อง</p>
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal><span class="mono">03</span><span data-i18n="dEye">ติดตั้ง</span></p>
+        <h2 class="h2" data-reveal data-split data-i18n="dTitle">ติดตั้ง Aqualis Beta</h2>
+      </header>
+      <ol class="steps">
+        <li class="step" data-reveal><span class="num mono">01</span><p data-i18n="s1">กดดาวน์โหลด Beta แล้วเปิดไฟล์ .apk ที่ได้</p></li>
+        <li class="step" data-reveal><span class="num mono">02</span><p data-i18n="s2">ถ้าเครื่องถาม ให้อนุญาต “ติดตั้งแอปที่ไม่รู้จัก” สำหรับเบราว์เซอร์ที่ใช้ดาวน์โหลด</p></li>
+        <li class="step" data-reveal><span class="num mono">03</span><p data-i18n="s3">เปิด Aqualis แล้วเข้าสู่ระบบด้วยบัญชี Minecraft: Java Edition ของคุณ</p></li>
+      </ol>
+      <div class="get" data-reveal>
+        <div class="get-main">
+          <a class="btn btn-primary dl magnetic" href="https://github.com/XenoORIGIN/xenion-launcher/releases/tag/build-94">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="dlBeta">ดาวน์โหลด Beta</span>
+          </a>
+          <p class="fine"><span class="mono get-meta"><span class="m-ready"><span class="ver"></span> · <span class="size2"></span> · </span>Android 12+</span><br><span data-i18n="betaNote">รุ่น Beta อาจยังมีบั๊ก หรือเปิดบางเวอร์ชันไม่ได้ในบางเครื่อง</span></p>
         </div>
-        <div class="install-side">
+        <div class="get-side">
           <h3 data-i18n="reqTitle">เครื่องที่ใช้ได้</h3>
           <ul>
             <li data-i18n="req1">Android 12 ขึ้นไป</li>
@@ -151,26 +197,28 @@
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap">
-      <div class="two">
-        <div class="panel rv">
-          <h3 data-i18n="aiTitle">สร้างด้วย AI เป็นหลัก</h3>
-          <p data-i18n="aiText">โค้ดของ Aqualis ส่วนใหญ่เขียนโดย AI และมีคนดูแลตรวจทาน ถ้าคุณไม่สบายใจกับเรื่องนี้ ไม่ต้องติดตั้ง หรือลบแอปออกได้ทุกเมื่อ</p>
-        </div>
-        <div class="panel rv">
-          <h3 data-i18n="privTitle">ข้อมูลของคุณ</h3>
-          <p data-i18n="privText">ข้อมูลการเล่นเก็บไว้ในเครื่องของคุณ เราไม่ขายหรือส่งข้อมูลนี้ให้ใคร</p>
-        </div>
-      </div>
+  <!-- Trust -->
+  <section id="about" class="sec sec-tight">
+    <div class="wrap two">
+      <article class="note" data-reveal>
+        <h3 data-i18n="aiTitle">สร้างด้วย AI เป็นหลัก</h3>
+        <p data-i18n="aiText">โค้ดของ Aqualis ส่วนใหญ่เขียนโดย AI และมีคนดูแลตรวจทาน ถ้าคุณไม่สบายใจกับเรื่องนี้ ไม่ต้องติดตั้ง หรือลบแอปออกได้ทุกเมื่อ</p>
+      </article>
+      <article class="note" data-reveal>
+        <h3 data-i18n="privTitle">ข้อมูลของคุณ</h3>
+        <p data-i18n="privText">ข้อมูลการเล่นเก็บไว้ในเครื่องของคุณ เราไม่ขายหรือส่งข้อมูลนี้ให้ใคร</p>
+      </article>
     </div>
   </section>
 
-  <section id="works">
+  <!-- Other work -->
+  <section id="works" class="sec">
     <div class="wrap">
-      <p class="eyebrow rv" data-i18n="wEye">ผลงานอื่น</p>
-      <h2 class="h2 rv" data-i18n="wTitle">ผลงานอื่นของ Xenion</h2>
-      <a class="work rv" href="home/">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal><span class="mono">04</span><span data-i18n="wEye">ผลงานอื่น</span></p>
+        <h2 class="h2" data-reveal data-split data-i18n="wTitle">ผลงานอื่นของ Xenion</h2>
+      </header>
+      <a class="work" href="home/" data-reveal>
         <img src="assets/icon.png" alt="" width="56" height="56">
         <span class="work-t"><b>Xenion Home</b><span data-i18n="wHome">หน้าโฮม Liquid Glass สำหรับ Android</span></span>
         <span class="st ok"><i></i><span data-i18n="stReady">ดาวน์โหลดได้แล้ว</span></span>
@@ -182,21 +230,23 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p data-i18n="legal">Minecraft เป็นเครื่องหมายการค้าของ Mojang Synergies AB โปรเจกต์นี้ไม่ใช่ผลิตภัณฑ์ทางการของ Minecraft และไม่ได้รับการรับรองหรือเกี่ยวข้องกับ Mojang หรือ Microsoft</p>
-    <p data-i18n="siteNote">หน้านี้ไม่มีโฆษณาหรือตัวติดตาม ติดต่อแค่ GitHub เพื่อหาไฟล์ Beta ล่าสุด</p>
-    <p><a href="home/" data-i18n="back">Xenion Home: หน้าโฮม Liquid Glass สำหรับ Android</a></p>
+    <p class="wordmark" aria-hidden="true">Aqualis</p>
+    <div class="foot-row">
+      <p data-i18n="legal">Minecraft เป็นเครื่องหมายการค้าของ Mojang Synergies AB โปรเจกต์นี้ไม่ใช่ผลิตภัณฑ์ทางการของ Minecraft และไม่ได้รับการรับรองหรือเกี่ยวข้องกับ Mojang หรือ Microsoft</p>
+      <p data-i18n="siteNote">หน้านี้ไม่มีโฆษณาหรือตัวติดตาม ติดต่อแค่ GitHub เพื่อหาไฟล์ Beta ล่าสุด</p>
+      <p><a href="home/" data-i18n="back">Xenion Home: หน้าโฮม Liquid Glass สำหรับ Android</a></p>
+    </div>
   </div>
 </footer>
 
 <script>
 (() => {
   const EN = {
-    skip: "Skip to content", navFeat: "Features", navVer: "Versions", navDl: "Install", navWorks: "Other work", navXenion: "Xenion Home",
+    skip: "Skip to content", navFeat: "Features", navVer: "Versions", navDl: "Install", navWorks: "Other work", navXenion: "Xenion Home", navGet: "Download",
     xenNote: "Looking for Xenion, the Android Home screen? Go to Xenion Home",
-    statusReady: "Beta out now",
     lead: "A Minecraft: Java Edition launcher for Android phones that's easy, smooth and calm.",
     dlBeta: "Download Beta", more: "See what's inside",
-    pageNote: "Android 12+ · The file is on the GitHub Release page",
+    mBuild: "Build", mSize: "Size", mOs: "Requires",
     fEye: "Features", fTitle: "What's in Aqualis", fSub: "Features in the Beta. Some may change before the full release.",
     f1: "Mods from Modrinth", f1d: "Find a mod, pick the version that fits your game, install. Three steps.",
     f2: "FPS Boost", f2d: "Settings that help the game run smoother on phones, all in one place.",
@@ -244,12 +294,14 @@
   // the .apk of the newest published "build-<number>" release of xenion-launcher.
   const dls = document.querySelectorAll(".dl");
   const KEY = "aq-build";
+  const put = (sel, text) => document.querySelectorAll(sel).forEach(e => (e.textContent = text));
   function show(r) {
     if (!r || !r.url) return;
     root.dataset.beta = "ready";
     dls.forEach(a => (a.href = r.url));
-    document.querySelector(".ver").textContent = "build " + r.build;
-    document.querySelector(".size").textContent = (r.size / 1048576).toFixed(1) + " MB";
+    const mb = (r.size / 1048576).toFixed(1) + " MB";
+    put(".build", r.build); put(".ver", "build " + r.build); put(".size", mb); put(".size2", mb);
+    put(".ver-tag", "BUILD " + r.build + " · ANDROID 12+");
   }
   try { const c = JSON.parse(sessionStorage.getItem(KEY)); if (c && Date.now() - c.t < 600000) { show(c); return; } } catch (e) {}
   fetch("https://api.github.com/repos/XenoORIGIN/xenion-launcher/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })

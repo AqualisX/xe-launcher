@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aqualis ทำอะไรกับเครื่องคุณบ้าง</title>
+<meta name="description" content="สิทธิ์ที่ Aqualis ขอ เว็บที่ติดต่อ ข้อมูลที่เก็บ และวิธีตรวจด้วยตัวเอง">
+<meta name="theme-color" content="#030814">
+<link rel="icon" href="../assets/aqualis/favicon.png">
+<link rel="stylesheet" href="../aqualis.css">
+<style>
+  .sf { max-width: 800px; margin: 0 auto; padding: 120px 20px 80px; }
+  .sf h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 12px; }
+  .sf h2 { font-size: 21px; margin: 0 0 10px; }
+  .sf .box { margin-top: 22px; padding: 22px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .sf ul { padding-left: 20px; line-height: 1.75; margin: 0; }
+  .sf .perm { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 10px 16px; line-height: 1.6; }
+  .sf .perm b { font-weight: 600; }
+  .sf .no { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .sf .no span { padding: 7px 12px; border-radius: 999px; background: rgba(80,200,140,.12); border: 1px solid rgba(80,200,140,.45); font-size: 14px; }
+  .sf code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .sf .back { display: inline-block; margin-bottom: 18px; opacity: .8; }
+  .sf .fine { opacity: .75; font-size: 14px; }
+  @media (max-width: 560px) { .sf .perm { grid-template-columns: 1fr; gap: 2px; } .sf .perm p { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="../"><img src="../assets/aqualis/icon.png" alt="" width="28" height="28"><span>Aqualis</span></a>
+    <button id="lang" class="pill" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+<main class="sf" id="main">
+  <a class="back" href="../" data-i18n="back">← กลับหน้าแรก</a>
+  <h1 data-i18n="title">Aqualis ทำอะไรกับเครื่องคุณบ้าง</h1>
+  <p class="lead" data-i18n="lead">ทุกข้อในหน้านี้เขียนจากโค้ดของแอปจริง ถ้าข้อไหนไม่ตรงกับที่แอปทำ แจ้งเราได้ที่ด้านล่าง</p>
+
+  <div class="box">
+    <h2 data-i18n="noT">สิ่งที่ Aqualis ไม่มี</h2>
+    <div class="no">
+      <span data-i18n="no1">ไม่มีโฆษณา</span>
+      <span data-i18n="no2">ไม่มีตัวเก็บสถิติการใช้งาน</span>
+      <span data-i18n="no3">ไม่มีการติดตามผู้ใช้</span>
+      <span data-i18n="no4">ไม่มีไฟล์เกมของ Mojang ในแอป</span>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="msT">บัญชี Microsoft ของคุณ</h2>
+    <ul>
+      <li data-i18n="ms1">ตอนล็อกอิน แอปจะให้รหัสสั้น ๆ มา แล้วคุณไปล็อกอินบนเว็บของ Microsoft เองในเบราว์เซอร์ และพิมพ์รหัสนั้น</li>
+      <li data-i18n="ms2">รหัสผ่านพิมพ์บนเว็บของ Microsoft เท่านั้น ไม่ได้พิมพ์ใน Aqualis แอปจึงไม่เห็นรหัสผ่านของคุณ</li>
+      <li data-i18n="ms3">สิ่งที่แอปเก็บคือ "โทเค็นล็อกอิน" ซึ่งถูกเข้ารหัสด้วยกุญแจใน Android Keystore ของเครื่อง (กุญแจไม่ออกจากเครื่อง) และลบได้โดยลบบัญชีออกจากแอป</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="pT">สิทธิ์ที่แอปขอ และใช้ทำอะไร</h2>
+    <div class="perm">
+      <b data-i18n="p1">อินเทอร์เน็ต</b><p data-i18n="p1d">โหลดไฟล์เกม ม็อด และอัปเดต ล็อกอิน และเล่นออนไลน์</p>
+      <b data-i18n="p2">ไมโครโฟน</b><p data-i18n="p2d">ใช้กับ Music Reactive HUD อย่างเดียว เพื่อวัดความดังของเพลงที่เล่นในเครื่อง ไม่มีการอัดเสียงหรือส่งเสียงออกไปไหน แอปจะถามสิทธิ์นี้ตอนคุณเปิด Music Reactive HUD เท่านั้น</p>
+      <b data-i18n="p3">ติดตั้งแอป</b><p data-i18n="p3d">ใช้อัปเดต Aqualis เอง โหลดจากหน้า Release ทางการบน GitHub เท่านั้น และถ้าไฟล์ไม่ตรงกับค่า SHA-256 ของ Release แอปจะไม่ติดตั้ง</p>
+      <b data-i18n="p4">การแจ้งเตือน และทำงานเบื้องหลัง</b><p data-i18n="p4d">ให้เกมเล่นต่อได้และแสดงความคืบหน้าตอนดาวน์โหลด</p>
+      <b data-i18n="p5">ไฟล์ในเครื่อง</b><p data-i18n="p5d">ขอเฉพาะบน Android 9 หรือต่ำกว่า ซึ่ง Aqualis ไม่รองรับอยู่แล้ว (ต้องใช้ Android 12 ขึ้นไป) บนเครื่องที่ใช้ได้ แอปเห็นเฉพาะไฟล์ที่คุณเลือกให้เอง</p>
+      <b data-i18n="p6">สั่น และสถานะเน็ต</b><p data-i18n="p6d">สั่นตอนกดปุ่มในเกม และดูว่ามีเน็ตไหมก่อนดาวน์โหลด</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="hT">เว็บที่แอปติดต่อ</h2>
+    <ul>
+      <li data-i18n="h1">Mojang และ Microsoft/Xbox: ไฟล์เกมและการล็อกอิน</li>
+      <li data-i18n="h2">Modrinth: ค้นหาและโหลดม็อด และเช็คม็อดด้วยลายนิ้วมือไฟล์</li>
+      <li data-i18n="h3">FabricMC: ตัวโหลดม็อด Fabric</li>
+      <li data-i18n="h4">GitHub: อัปเดตแอป ข่าว และปุ่ม Check this copy</li>
+      <li data-i18n="h5">LRCLIB: เนื้อเพลง (เมื่อเปิดใช้)</li>
+      <li data-i18n="h6">เซิร์ฟเวอร์ Aqualis (Supabase): Aqua Coins, ไอเทม, รายชื่อผู้เล่น Aqualis และบัญชี Aqualis ถ้าคุณสมัคร</li>
+    </ul>
+    <p class="fine" data-i18n="hNote">เหมือนการโหลดอะไรก็ตามจากเน็ต บริการเหล่านี้จะเห็น IP ของคุณ และดูแลตามนโยบายของเขาเอง</p>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="dT">ข้อมูลที่เซิร์ฟเวอร์ Aqualis เก็บ</h2>
+    <ul>
+      <li data-i18n="d1">Aqua Coins และไอเทมที่คุณมี ถ้าไม่มีบัญชีจะเก็บไว้ใต้คีย์สุ่มที่สร้างในเครื่องคุณ ไม่ใช่ชื่อคุณ</li>
+      <li data-i18n="d2">รายชื่อผู้เล่น Aqualis เก็บเฉพาะตอนที่คุณเปิดเอง ได้แก่ ชื่อผู้เล่น, UUID ของ Minecraft และแบบผ้าคลุม ไม่เก็บอีเมล, IP หรือแชต</li>
+      <li data-i18n="d3">ถ้าสมัครบัญชี Aqualis จะเก็บอีเมล, ชื่อโปรไฟล์ และรายชื่อเพื่อน ผู้เล่นคนอื่นไม่เห็นอีเมลคุณ</li>
+      <li data-i18n="d4">ลบทั้งหมดได้เองที่ Settings → Privacy → My Aqualis data</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="mT">ม็อดที่คุณเพิ่มเอง</h2>
+    <ul>
+      <li data-i18n="m1">ก่อนเข้าเกม Aqualis จะเช็คกับ Modrinth ว่าแต่ละไฟล์เป็นไฟล์ที่ Modrinth มีไหม และดูข้างในหาร่องรอยไวรัสที่รู้จัก เช่น fractureiser และโค้ดที่ขโมยรหัสผ่านหรือบัญชี</li>
+      <li data-i18n="m2">ม็อดที่ตรงกับไวรัสที่รู้จักจะถูกย้ายไปโฟลเดอร์กักไว้ ม็อดที่ไม่อยู่บน Modrinth และทำสิ่งแปลก ๆ แอปจะถามคุณก่อน</li>
+      <li data-i18n="m3">การเช็คนี้ช่วยลดความเสี่ยง แต่ยืนยันไม่ได้ว่าม็อดปลอดภัยแน่นอน ม็อดทำงานในแอปเดียวกับ Aqualis ควรโหลดม็อดจากที่ที่เชื่อถือได้เท่านั้น</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="cT">ตรวจด้วยตัวเอง</h2>
+    <ul>
+      <li><a href="../verify/" data-i18n="c1">ตรวจว่าไฟล์ที่ดาวน์โหลดเป็นของทางการ →</a></li>
+      <li data-i18n="c2">ในแอป: Settings → About → Check this copy</li>
+      <li><a href="https://github.com/XenoORIGIN/xenion-launcher" rel="noopener" data-i18n="c3">โค้ดของตัวแอปบน GitHub →</a></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="rT">เจอปัญหาความปลอดภัย?</h2>
+    <p data-i18n="r1">แจ้งทีมงานทาง Discord ของ Aqualis ถ้าเป็นช่องโหว่ ขอให้ทักทีมงานโดยตรง และอย่าโพสต์รายละเอียดในห้องสาธารณะ เพื่อให้เราแก้ได้ก่อนมีคนนำไปใช้</p>
+    <p><a class="btn main" href="https://discord.gg/stuVdXYj6" rel="noopener" data-i18n="r2">เปิด Discord ของ Aqualis</a></p>
+  </div>
+</main>
+<script>
+(() => {
+  const EN = {
+    back: "← Back to home", title: "What Aqualis does on your phone",
+    lead: "Everything on this page is written from the app's actual code. If something here doesn't match what the app does, tell us below.",
+    noT: "What Aqualis doesn't have", no1: "No ads", no2: "No usage analytics", no3: "No tracking", no4: "No Mojang game files inside",
+    msT: "Your Microsoft account",
+    ms1: "To sign in, the app shows a short code. You sign in on Microsoft's own website in your browser and type that code there.",
+    ms2: "Your password is only ever typed on Microsoft's website, never in Aqualis, so the app never sees it.",
+    ms3: "What the app keeps is a sign-in token, encrypted with a key in your phone's Android Keystore (the key never leaves the phone). Removing the account from the app deletes it.",
+    pT: "Permissions the app asks for, and why",
+    p1: "Internet", p1d: "Download the game, mods and updates, sign in, and play online.",
+    p2: "Microphone", p2d: "Only for Music Reactive HUD, to measure how loud the music playing on your phone is. Nothing is recorded or sent anywhere. The app only asks when you turn Music Reactive HUD on.",
+    p3: "Install apps", p3d: "To update Aqualis itself, only from the official GitHub Release page. If the file doesn't match the release's SHA-256, it isn't installed.",
+    p4: "Notifications and running in the background", p4d: "Keeps the game running and shows download progress.",
+    p5: "Files on the phone", p5d: "Only asked on Android 9 or older, which Aqualis doesn't support anyway (it needs Android 12+). On supported phones the app sees only files you pick yourself.",
+    p6: "Vibration and network status", p6d: "Vibrates when you press game buttons, and checks you're online before downloading.",
+    hT: "Who the app talks to",
+    h1: "Mojang and Microsoft/Xbox: game files and sign-in", h2: "Modrinth: mod search, downloads, and checking mods by their file fingerprint",
+    h3: "FabricMC: the Fabric mod loader", h4: "GitHub: app updates, news and Check this copy", h5: "LRCLIB: song lyrics (when turned on)",
+    h6: "The Aqualis server (Supabase): Aqua Coins, items, the Aqualis player list, and your Aqualis account if you make one",
+    hNote: "Like any download, these services see your IP address and handle it under their own privacy policies.",
+    dT: "What the Aqualis server keeps",
+    d1: "Your Aqua Coins and items. Without an account they're filed under a random key made on your phone, not your name.",
+    d2: "The Aqualis player list, only if you turn it on: player name, Minecraft UUID and cape design. No email, IP address or chat.",
+    d3: "If you make an Aqualis account: email, profile name and friends list. Other players never see your email.",
+    d4: "Delete it all yourself in Settings → Privacy → My Aqualis data.",
+    mT: "Mods you add yourself",
+    m1: "Before the game starts, Aqualis asks Modrinth whether each file is one it hosts, and looks inside for signs of known malware such as fractureiser, and for code that steals passwords or accounts.",
+    m2: "A mod matching known malware is moved to a quarantine folder. A mod that isn't on Modrinth and does unusual things is shown to you first.",
+    m3: "This lowers the risk but can't confirm a mod is safe. Mods run inside the same app as Aqualis, so only get mods from places you trust.",
+    cT: "Check it yourself", c1: "Check that your download is the official file →", c2: "In the app: Settings → About → Check this copy",
+    c3: "The app's code on GitHub →",
+    rT: "Found a security problem?",
+    r1: "Tell the team on the Aqualis Discord. If it's a security hole, message the team directly instead of posting details in a public channel, so we can fix it before anyone uses it.",
+    r2: "Open the Aqualis Discord"
+  };
+  const root = document.documentElement, btn = document.getElementById("lang");
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  nodes.forEach(n => (n.dataset.th = n.textContent));
+  let lang = (() => { try { return localStorage.getItem("xe-lang") || "th"; } catch (e) { return "th"; } })();
+  function apply() {
+    root.lang = lang;
+    nodes.forEach(n => (n.textContent = lang === "en" ? EN[n.dataset.i18n] ?? n.dataset.th : n.dataset.th));
+    btn.textContent = lang === "en" ? "ไทย" : "EN";
+  }
+  btn.addEventListener("click", () => { lang = lang === "en" ? "th" : "en"; try { localStorage.setItem("xe-lang", lang); } catch (e) {} apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

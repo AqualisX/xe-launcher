@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ตรวจไฟล์ Aqualis ที่ดาวน์โหลด</title>
+<meta name="description" content="ตรวจว่าไฟล์ Aqualis ที่ดาวน์โหลดมา ตรงกับไฟล์ทางการบน GitHub หรือไม่">
+<meta name="theme-color" content="#030814">
+<link rel="icon" href="../assets/aqualis/favicon.png">
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="stylesheet" href="../aqualis.css">
+<style>
+  .vf { max-width: 760px; margin: 0 auto; padding: 120px 20px 80px; }
+  .vf h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 12px; }
+  .vf .box { margin-top: 22px; padding: 22px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .vf .drop { display: block; padding: 28px; text-align: center; border: 1.5px dashed rgba(255,255,255,.28); border-radius: 14px; cursor: pointer; }
+  .vf .drop:focus-within, .vf .drop:hover { border-color: #6fb6ff; }
+  .vf input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .vf code, .vf .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
+  .vf .hash { display: block; padding: 10px 12px; margin-top: 6px; border-radius: 10px; background: rgba(0,0,0,.35); }
+  .vf .res { margin-top: 16px; padding: 16px; border-radius: 14px; font-weight: 600; }
+  .vf .ok { background: rgba(80,200,140,.14); border: 1px solid rgba(80,200,140,.55); }
+  .vf .bad { background: rgba(255,107,107,.14); border: 1px solid rgba(255,107,107,.6); }
+  .vf .maybe { background: rgba(255,209,102,.12); border: 1px solid rgba(255,209,102,.5); }
+  .vf .res p { font-weight: 400; margin: 6px 0 0; }
+  .vf h2 { font-size: 20px; margin: 0 0 8px; }
+  .vf ol { padding-left: 20px; line-height: 1.7; }
+  .vf .back { display: inline-block; margin-bottom: 18px; opacity: .8; }
+</style>
+</head>
+<body>
+<nav class="nav lg" aria-label="Main">
+  <a class="brand" href="../"><img src="../assets/aqualis/icon.png" alt="" width="26" height="26"><span>Aqualis</span></a>
+  <div class="links">
+    <a href="../#download" data-i18n="navDl">ติดตั้ง</a>
+    <a href="../safety/" data-i18n="navSafe">ความปลอดภัย</a>
+    <a href="../verify/" data-i18n="navVerify">ตรวจไฟล์</a>
+  </div>
+  <button id="lang" class="chip" type="button" aria-label="Switch language">EN</button>
+</nav>
+<main class="vf" id="main">
+  <a class="back" href="../#download" data-i18n="back">← กลับไปหน้าดาวน์โหลด</a>
+  <h1 data-i18n="title">ตรวจไฟล์ที่ดาวน์โหลด</h1>
+  <p class="lead" data-i18n="lead">เลือกไฟล์ .apk ของ Aqualis หน้านี้จะคำนวณลายนิ้วมือ (SHA-256) ของไฟล์ในเครื่องคุณ แล้วเทียบกับไฟล์ทางการบน GitHub ไฟล์ไม่ถูกส่งออกจากเครื่อง</p>
+
+  <div class="box">
+    <label class="drop">
+      <input id="file" type="file" accept=".apk,application/vnd.android.package-archive">
+      <span data-i18n="pick">แตะเพื่อเลือกไฟล์ .apk</span>
+    </label>
+    <div id="out" aria-live="polite"></div>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="inAppT">เช็คในแอปก็ได้</h2>
+    <p data-i18n="inApp">ใน Aqualis ไปที่ Settings → About → Check this copy แอปจะดูว่าใครเซ็นไฟล์ และไฟล์ตรงกับ GitHub หรือไม่</p>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="certT">ลายเซ็นของ Aqualis</h2>
+    <p data-i18n="cert">ไฟล์ทางการทุกไฟล์เซ็นด้วยใบรับรองนี้ (SHA-256):</p>
+    <span class="hash">5d:5c:4f:8d:64:75:96:d1:04:e6:d9:68:d8:14:28:7b:35:3b:1c:37:00:f7:8e:ae:c2:33:b3:36:f2:d1:79:4d</span>
+    <p data-i18n="certHow">ตรวจบนคอมพิวเตอร์ได้ด้วย:</p>
+    <span class="hash">apksigner verify --print-certs aqualis-….apk</span>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="attT">ไฟล์สร้างจากโค้ดบน GitHub จริงไหม</h2>
+    <p data-i18n="att">ไฟล์ตั้งแต่ build 123 ขึ้นไปมีหลักฐานการ build (build attestation) จาก GitHub Actions ตรวจได้ด้วย GitHub CLI:</p>
+    <span class="hash">gh attestation verify aqualis-….apk --repo XenoORIGIN/xenion-launcher</span>
+  </div>
+
+  <div class="box">
+    <h2 data-i18n="limT">สิ่งที่การตรวจนี้บอก และไม่บอก</h2>
+    <ol>
+      <li data-i18n="lim1">ถ้าตรง: ไฟล์ของคุณเหมือนไฟล์ที่ Aqualis ปล่อยบน GitHub ทุกไบต์ ไม่ถูกใครแก้ระหว่างทาง</li>
+      <li data-i18n="lim2">ถ้าไม่ตรง: อย่าติดตั้ง ลบไฟล์ แล้วดาวน์โหลดใหม่จากหน้านี้เท่านั้น</li>
+      <li data-i18n="lim3">การตรวจนี้ยืนยันว่าไฟล์มาจาก Aqualis ไม่ได้รับประกันว่าแอปไม่มีบั๊ก</li>
+    </ol>
+  </div>
+</main>
+<script>
+(() => {
+  const EN = {
+    navDl: "Install", navSafe: "Safety", navVerify: "Check a file",
+    back: "← Back to download", title: "Check your download",
+    lead: "Pick your Aqualis .apk. This page works out the file's fingerprint (SHA-256) on your device and compares it with the official files on GitHub. The file never leaves your device.",
+    pick: "Tap to pick the .apk file", inAppT: "Or check inside the app",
+    inApp: "In Aqualis, go to Settings → About → Check this copy. The app checks who signed it and whether it matches GitHub.",
+    certT: "Aqualis's signature", cert: "Every official file is signed with this certificate (SHA-256):", certHow: "Check it on a computer with:",
+    attT: "Was it built from the code on GitHub?", att: "Files from build 123 on carry a build attestation from GitHub Actions. Check it with the GitHub CLI:",
+    limT: "What this check tells you, and what it doesn't",
+    lim1: "If it matches: your file is byte-for-byte the one Aqualis published on GitHub, and nobody changed it on the way.",
+    lim2: "If it doesn't: don't install it. Delete it and download again from this site only.",
+    lim3: "This check confirms the file comes from Aqualis. It doesn't promise the app has no bugs.",
+    hashing: "Working out the fingerprint…", yours: "Your file's SHA-256:",
+    ok: b => "Matches the official Aqualis build " + b + ".", okP: "It's the same file published on GitHub.",
+    bad: "Doesn't match any official Aqualis file.", badP: "Don't install it. Delete it and download again from this site.",
+    off: "Couldn't reach GitHub to compare.", offP: "Compare the fingerprint above with SHA256SUMS.txt on the official Release page.",
+    oldP: "Don't install it. Some older builds can't be checked here, so download the newest build from this site and check again.",
+    fail: "Couldn't read that file."
+  };
+  const TH = {
+    hashing: "กำลังคำนวณลายนิ้วมือ…", yours: "SHA-256 ของไฟล์คุณ:",
+    ok: b => "ตรงกับไฟล์ทางการของ Aqualis build " + b, okP: "เป็นไฟล์เดียวกับที่ปล่อยบน GitHub",
+    bad: "ไม่ตรงกับไฟล์ทางการของ Aqualis", badP: "อย่าติดตั้ง ลบไฟล์นี้แล้วดาวน์โหลดใหม่จากเว็บนี้",
+    off: "ติดต่อ GitHub เพื่อเทียบไม่ได้", offP: "เทียบลายนิ้วมือด้านบนกับไฟล์ SHA256SUMS.txt ในหน้า Release ทางการ",
+    oldP: "อย่าติดตั้ง ไฟล์รุ่นเก่าบางรุ่นตรวจที่นี่ไม่ได้ ให้ดาวน์โหลดรุ่นล่าสุดจากเว็บนี้แล้วตรวจอีกครั้ง",
+    fail: "อ่านไฟล์นี้ไม่ได้"
+  };
+  const root = document.documentElement, btn = document.getElementById("lang");
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  nodes.forEach(n => (n.dataset.th = n.textContent));
+  let lang = (() => { try { return localStorage.getItem("xe-lang") || "th"; } catch (e) { return "th"; } })();
+  const t = k => (lang === "en" ? EN : TH)[k];
+  function apply() {
+    root.lang = lang;
+    nodes.forEach(n => (n.textContent = lang === "en" ? EN[n.dataset.i18n] ?? n.dataset.th : n.dataset.th));
+    btn.textContent = lang === "en" ? "ไทย" : "EN";
+    if (last) render(last);
+  }
+  btn.addEventListener("click", () => { lang = lang === "en" ? "th" : "en"; try { localStorage.setItem("xe-lang", lang); } catch (e) {} apply(); });
+
+  // the official fingerprints: GitHub's own SHA-256 for each .apk of each build-<n> release
+  const official = fetch("https://api.github.com/repos/XenoORIGIN/xenion-launcher/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(list => {
+      const map = new Map(); let missing = 0;
+      list.filter(x => !x.draft && /^build-\d+$/.test(x.tag_name)).forEach(x => x.assets.forEach(a => {
+        if (!/\.apk$/i.test(a.name)) return;
+        const m = /^sha256:([0-9a-f]{64})$/.exec(a.digest || "");
+        if (m) map.set(m[1], x.tag_name.split("-").pop()); else missing++;
+      }));
+      return { map, missing };
+    })
+    .catch(() => null);
+
+  const out = document.getElementById("out");
+  let last = null;
+  function render(s) {
+    last = s;
+    const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    if (s.state === "busy") { out.innerHTML = '<p class="res maybe">' + esc(t("hashing")) + "</p>"; return; }
+    if (s.state === "fail") { out.innerHTML = '<p class="res bad">' + esc(t("fail")) + "</p>"; return; }
+    const head = "<p style=\"margin-top:16px\">" + esc(t("yours")) + '</p><span class="hash">' + esc(s.sha) + "</span>";
+    let box;
+    if (s.build) box = ["ok", t("ok")(s.build), t("okP")];
+    else if (!s.list) box = ["maybe", t("off"), t("offP")];
+    else if (s.list.missing > 0) box = ["bad", t("bad"), t("oldP")];
+    else box = ["bad", t("bad"), t("badP")];
+    out.innerHTML = head + '<div class="res ' + box[0] + '">' + esc(box[1]) + "<p>" + esc(box[2]) + "</p></div>";
+  }
+
+  document.getElementById("file").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    render({ state: "busy" });
+    try {
+      const buf = await f.arrayBuffer();
+      const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join("");
+      const list = await official;
+      render({ state: "done", sha, list, build: list && list.map.get(sha) });
+    } catch (err) { render({ state: "fail" }); }
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

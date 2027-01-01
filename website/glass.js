@@ -37,22 +37,17 @@ function rim(w, h) {
 }
 
 const DRAW = `precision highp float;
-uniform vec2 size; uniform float time; uniform vec2 look; uniform sampler2D surf, a, b, c, shade;
-vec4 put(sampler2D t, vec2 p, vec2 at, float s, float turn) {
-  p -= at; p = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * p / s + .5;
-  vec2 in2 = step(vec2(0.), p) * step(p, vec2(1.)); return texture2D(t, p) * in2.x * in2.y;
-}
+uniform vec2 size; uniform float time; uniform vec2 look; uniform float shape; uniform sampler2D surf, cloud, shade;
 vec4 over(vec4 top, vec4 low) { return top + low * (1. - top.a); }
-// The three planets, floating.
+// One cloud, passing slowly behind the glass.
 vec4 back(vec2 p) {
-  vec4 o = put(c, p, vec2(.575, .800) + look * .006 + vec2(0., sin(time * .7 + 4.) * .010), .19, sin(time * .33) * .06);
-  o = over(put(b, p, vec2(.285, .610) + look * .012 + vec2(0., sin(time * .6 + 2.) * .012), .28, sin(time * .3 + 1.) * .06), o);
-  return over(put(a, p, vec2(.640, .345) + look * .018 + vec2(0., sin(time * .5) * .014), .44, sin(time * .25 + 2.) * .05), o);
+  p = (p - vec2(.50 + sin(time * .11) * .025, .665) - look * .010) / vec2(.94, .94 * shape) + .5;
+  vec2 in2 = step(vec2(0.), p) * step(p, vec2(1.)); return texture2D(cloud, p) * in2.x * in2.y;
 }
-// What the glass sees: planets on a blue sky that is lighter at the top left.
+// What the glass sees: that cloud on a blue sky that is lighter at the top left.
 vec3 seen(vec2 p) {
   vec3 sky = mix(vec3(.80, .93, 1.), vec3(.05, .31, .93), smoothstep(.15, 1.45, p.x * .55 + p.y));
-  vec4 k = back(p); return k.rgb + sky * (1. - k.a);
+  vec4 k = back(p) * .42; return k.rgb + sky * (1. - k.a);
 }
 void main() {
   vec2 p = gl_FragCoord.xy / size; p.y = 1. - p.y;
@@ -76,12 +71,12 @@ void main() {
   gl_FragColor = over(vec4(min(col, 1.), 1.) * in1, low);
 }`;
 
-/** The logo as a piece of glass over three planets. The picture under the canvas stays if this can't run. */
+/** The logo as a piece of glass in the sky. The picture under the canvas stays if this can't run. */
 export async function star(canvas, calm) {
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
   if (!gl) return;
   const load = async src => { const i = new Image(); i.src = new URL("assets/fenix/" + src, import.meta.url); await i.decode(); return i; };
-  const pics = await Promise.all(["star-glass.png", "planet-green.webp", "planet-frost.webp", "planet-crystal.webp", "star-shade.png"].map(load));
+  const pics = await Promise.all(["star-glass.png", "cloud-b.webp", "star-shade.png"].map(load));
   const prog = gl.createProgram();
   for (const [kind, text] of [[gl.VERTEX_SHADER, "attribute vec2 v; void main() { gl_Position = vec4(v, 0., 1.); }"], [gl.FRAGMENT_SHADER, DRAW]]) {
     const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s);
@@ -94,14 +89,15 @@ export async function star(canvas, calm) {
   const at = k => gl.getUniformLocation(prog, k);
   pics.forEach((pic, i) => {
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, i > 0 && i < 4);
-    // Planets are 384 wide, drawn small: WebGL 1 only makes smaller copies of power-of-two pictures.
-    let from = pic; if (i) { from = document.createElement("canvas"); from.width = from.height = 512; from.getContext("2d").drawImage(pic, 0, 0, 512, 512); }
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, i === 1);
+    // WebGL 1 only makes smaller copies of power-of-two pictures.
+    let from = pic; if (i === 1) { from = document.createElement("canvas"); from.width = 1024; from.height = 512; from.getContext("2d").drawImage(pic, 0, 0, 1024, 512); }
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from);
     for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (i) gl.generateMipmap(gl.TEXTURE_2D);
-    gl.uniform1i(at(["surf", "a", "b", "c", "shade"][i]), i);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i === 1 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (i === 1) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.uniform1i(at(["surf", "cloud", "shade"][i]), i);
   });
+  gl.uniform1f(at("shape"), pics[1].naturalHeight / pics[1].naturalWidth);
   const size = at("size"), time = at("time"), look = at("look");
   let to = [0, 0], now = [0, 0], seen = true, frame = 0;
   const draw = t => {

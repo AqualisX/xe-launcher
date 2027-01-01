@@ -155,7 +155,7 @@
   root.classList.add("started");
   dispatchEvent(new Event("xe:start"));
 
-  fetch("https://api.github.com/repos/XenoORIGIN/xe-launcher/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+  fetch("https://api.github.com/repos/AqualisX/xe-launcher/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
     .then(r => (r.ok ? r.json() : null))
     .then(j => { if (j && j.tag_name) { ver = j.tag_name.replace(/^v/, ""); apply(); } })
     .catch(() => {});

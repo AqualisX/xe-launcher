@@ -54,14 +54,14 @@
   <section class="box">
     <h2>Was it built from the code on GitHub?</h2>
     <p>Files from build 123 on carry a build attestation from GitHub Actions. Check it with the GitHub CLI:</p>
-    <code>gh attestation verify your-file.apk --repo XenoORIGIN/xenion-launcher</code>
+    <code>gh attestation verify your-file.apk --repo AqualisX/xenion-launcher</code>
   </section>
 </main>
 <script type="module">import("../glass.js").then(g => g.lens(document.querySelectorAll("[data-lens]")));</script>
 <script>
 {
   // the official fingerprints: GitHub's own SHA-256 for each .apk of each build-<n> release
-  const official = fetch("https://api.github.com/repos/XenoORIGIN/xenion-launcher/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+  const official = fetch("https://api.github.com/repos/AqualisX/xenion-launcher/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(list => {
       const map = new Map(); let missing = 0;

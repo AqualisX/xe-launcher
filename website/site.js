@@ -16,7 +16,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
   let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
   if (kept && Date.now() - kept.t < 600000) show(kept);
-  else fetch("https://api.github.com/repos/XenoORIGIN/xenion-launcher/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
+  else fetch("https://api.github.com/repos/AqualisX/xenion-launcher/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(list => {
       const file = x => x.assets.find(a => /\.apk$/i.test(a.name) && a.state === "uploaded"), number = x => +x.tag_name.split("-").pop();
